@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>師培小站 V2</title>
+<style>
+:root{--bg:#fffaf7;--card:#fff;--text:#334155;--muted:#7b8494;--green:#72aa95;--green2:#e7f3ee;--pink:#f5d1d8;--yellow:#f8e2a5;--blue:#cfe5f1;--line:#eee5df}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}.layout{display:flex;min-height:100vh}.side{width:235px;background:#fff;border-right:1px solid var(--line);padding:24px 17px;position:fixed;height:100vh}.logo{font-size:21px;font-weight:900;margin:4px 10px 27px}.logo span{font-size:29px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:13px;color:#687385;cursor:pointer;margin:3px 0}.nav button.active,.nav button:hover{background:var(--green2);color:#477e6a;font-weight:700}.side-user{position:absolute;bottom:20px;left:17px;right:17px;background:#faf7f4;border-radius:16px;padding:12px;font-size:13px}
+.main{margin-left:235px;width:calc(100% - 235px);padding:30px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.top h1{font-size:27px;margin:0 0 5px}.top p{margin:0;color:var(--muted)}.top-right{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px}.btn{border:0;background:var(--green);color:#fff;border-radius:11px;padding:10px 16px;cursor:pointer;font-weight:700}.btn.secondary{background:#f3ece7;color:#665b55}.btn.danger{background:#e8b0b8}.hero{background:linear-gradient(120deg,#e9f5ef,#f8eee7);padding:22px;border-radius:20px;margin-bottom:20px}.search{display:flex;gap:9px}.search input{flex:1;border:1px solid #e2d9d3;border-radius:12px;padding:12px 14px}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 5px 18px #80634b0b}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.head h2{margin:0;font-size:18px}.notice,.event,.row{padding:13px 0;border-bottom:1px solid var(--line)}.notice:last-child,.event:last-child,.row:last-child{border:0}.notice{display:flex;gap:12px}.tag{font-size:11px;font-weight:800;border-radius:8px;padding:5px 8px;height:max-content}.green{background:#e3f2eb;color:#4b8b72}.yellow{background:#fff0c6;color:#97721b}.blue{background:#e5f1f8;color:#527f98}.muted{color:var(--muted);font-size:12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{border:1px solid var(--line);background:#fffaf7;border-radius:14px;padding:15px;text-align:left;cursor:pointer}.action b{display:block;margin:5px 0}.ai{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:19px;padding:18px;display:flex;gap:14px;align-items:center}.ai-icon{font-size:30px;background:#eef6f2;border-radius:13px;padding:8px}.ai button{margin-left:auto}.view{display:none}.view.active{display:block}.form-grid{display:grid;gap:13px;max-width:720px}.form-grid label{font-weight:700;font-size:14px}.form-grid input,.form-grid select,.form-grid textarea{width:100%;margin-top:6px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}.toolbar{display:flex;gap:9px;margin-bottom:15px;flex-wrap:wrap}.toolbar input,.toolbar select{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}.modal{position:fixed;inset:0;background:#0005;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal-box{background:#fff;border-radius:19px;padding:22px;max-width:500px;width:100%;max-height:85vh;overflow:auto}.close{float:right;border:0;background:#f3ece7;border-radius:8px;padding:5px 9px}.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.side{display:none}.main{margin:0;width:100%;padding:22px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.top-right .pill{display:none}}
+</style></head>
+<body>
+<div class="layout">
+<aside class="side"><div class="logo">🌱 師培小站</div><nav class="nav">
+<button data-view="home" class="active">🏠　首頁</button><button data-view="announcements">📢　最新公告</button><button data-view="events">📅　活動／預約</button><button data-view="forms">📝　表單中心</button><button data-view="search">🔎　資訊搜尋</button><button data-view="ai">🤖　AI 小助手</button><button data-view="account">👤　我的帳號</button><button data-view="admin">⚙️　管理後台</button>
+</nav><div class="side-user">👩🏻‍🎓　<b id="sideName">學生使用者</b><br><span class="muted">本機示範帳號</span></div></aside>
+<main class="main">
+<div class="top"><div><h1 id="title">早安，歡迎回來！🌷</h1><p id="subtitle">師培資訊、活動與服務，一站搞定。</p></div><div class="top-right"><span class="pill">🔔 <span id="notify">0</span></span><button class="btn" onclick="openLogin()">登入／切換身分</button></div></div>
+
+<section id="home" class="view active">
+<div class="hero"><h2>今天想找什麼？</h2><div class="search"><input id="homeSearch" placeholder="搜尋公告、活動、表單……"><button class="btn" onclick="doSearch(document.getElementById('homeSearch').value)">搜尋</button></div></div>
+<div class="grid"><div class="card"><div class="head"><h2>📢 最新公告</h2><button class="btn secondary" onclick="show('announcements')">全部</button></div><div id="homeNotices"></div></div>
+<div class="card"><div class="head"><h2>🌼 快速功能</h2></div><div class="actions">
+<button class="action" onclick="show('events')">📝<b>活動報名</b><small class="muted">查看可報名活動</small></button>
+<button class="action" onclick="show('events')">📅<b>我要預約</b><small class="muted">場地／諮詢</small></button>
+<button class="action" onclick="show('forms')">📚<b>表單中心</b><small class="muted">填寫與查看表單</small></button>
+<button class="action" onclick="show('ai')">🤖<b>問 AI 小助手</b><small class="muted">快速找答案</small></button>
+</div></div>
+<div class="card"><div class="head"><h2>📅 即將到來</h2></div><div id="homeEvents"></div></div>
+<div class="card"><div class="head"><h2>📌 我的紀錄</h2></div><div id="homeRecords"></div></div></div>
+<div class="ai"><div class="ai-icon">🤖</div><div><b>師培 AI 小助手</b><div class="muted">可詢問教育實習、服務學習、獎學金等常見問題。</div></div><button class="btn" onclick="show('ai')">開始詢問</button></div>
+</section>
+
+<section id="announcements" class="view"><div class="card"><div class="head"><h2>📢 最新公告</h2><button class="btn" onclick="openNotice()">＋ 發布公告</button></div><div class="toolbar"><input id="noticeFilter" placeholder="搜尋公告…" oninput="renderAnnouncements()"><select id="noticeCat" onchange="renderAnnouncements()"><option value="">全部分類</option><option>重要</option><option>活動</option><option>提醒</option><option>一般</option></select></div><div id="noticeList"></div></div></section>
+
+<section id="events" class="view"><div class="grid"><div class="card"><div class="head"><h2>📅 活動</h2><button class="btn" onclick="openEvent()">＋ 新增活動</button></div><div id="eventList"></div></div><div class="card"><div class="head"><h2>🗓️ 預約</h2></div><div class="form-grid"><label>服務<select id="bookType"><option>教師諮詢</option><option>場地預約</option><option>師培中心服務</option></select></label><label>日期<input id="bookDate" type="date"></label><label>時間<input id="bookTime" type="time"></label><button class="btn" onclick="book()">送出預約</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div id="bookingList"></div></div></div></section>
+
+<section id="forms" class="view"><div class="card"><div class="head"><h2>📝 表單中心</h2><button class="btn" onclick="openForm()">＋ 建立表單</button></div><div id="formList"></div></div></section>
+
+<section id="search" class="view"><div class="card"><h2>🔎 全站搜尋</h2><div class="search" style="margin:15px 0"><input id="globalSearch" placeholder="輸入關鍵字"><button class="btn" onclick="doSearch(document.getElementById('globalSearch').value)">搜尋</button></div><div id="searchResults" class="empty">輸入關鍵字後搜尋公告與活動。</div></div></section>
+
+<section id="ai" class="view"><div class="card"><h2>🤖 師培 AI 小助手</h2><p class="muted">V2 原型先使用內建知識庫；正式版可改接 OpenAI API＋師培中心文件資料庫。</p><div id="chat" style="min-height:260px;background:#faf7f4;border-radius:14px;padding:15px;margin:15px 0"></div><div class="search"><input id="aiInput" placeholder="例如：教育實習要準備什麼？"><button class="btn" onclick="askAI()">送出</button></div></div></section>
+
+<section id="account" class="view"><div class="card"><h2>👤 我的帳號</h2><div class="form-grid" style="margin-top:15px"><label>姓名<input id="profileName"></label><label>Email<input id="profileEmail"></label><label>身分<select id="profileRole"><option>學生</option><option>老師</option><option>一般民眾</option><option>管理員</option></select></label><button class="btn" onclick="saveProfile()">儲存資料</button></div></div></section>
+
+<section id="admin" class="view"><div class="grid"><div class="card"><h2>⚙️ 管理後台</h2><p class="muted">目前為本機示範。正式版需加入 Supabase／PostgreSQL 權限控管。</p><div class="row"><b id="statNotice">0</b><div class="muted">公告</div></div><div class="row"><b id="statEvent">0</b><div class="muted">活動</div></div><div class="row"><b id="statForm">0</b><div class="muted">表單</div></div><div class="row"><b id="statBook">0</b><div class="muted">預約</div></div></div><div class="card"><h2>💡 建議的正式版功能</h2><p>Google／校務帳號登入、公告權限、報名名額控管、Email 通知、檔案上傳、審核流程、AI 文件問答。</p></div></div></section>
+</main></div>
+
+<div id="modal" class="modal"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<script>
+const seed={notices:[
+{id:1,title:"2026 師培獎學金申請資訊",cat:"重要",date:"2026/08/28",body:"請依師培中心公告確認申請資格、文件與期限。"},
+{id:2,title:"教育實習說明會開始報名",cat:"活動",date:"2026/08/26",body:"歡迎有教育實習規劃的同學參加。"},
+{id:3,title:"中學實地服務學習時數登錄方式更新",cat:"提醒",date:"2026/08/24",body:"請依最新流程完成時數登錄。"},
+{id:4,title:"本學期師培課程加退選注意事項",cat:"一般",date:"2026/08/21",body:"請留意各課程加退選期限。"}],
+events:[
+{id:1,title:"教育實習行前說明會",date:"2026-09-05",time:"13:00",location:"綜合教學大樓",cap:60,joined:0},
+{id:2,title:"偏鄉教育服務志工招募",date:"2026-09-12",time:"12:00",location:"線上說明會",cap:40,joined:0},
+{id:3,title:"教師資格考試經驗分享",date:"2026-09-19",time:"18:30",location:"師培中心",cap:50,joined:0}],
+forms:[{id:1,title:"中學實地服務學習時數登錄",deadline:"2026-09-15"},{id:2,title:"師培活動意見回饋",deadline:"2026-10-01"}],
+bookings:[],responses:[]};
+function load(k){return JSON.parse(localStorage.getItem("tp_"+k)||"null")||seed[k]}
+function save(k,v){localStorage.setItem("tp_"+k,JSON.stringify(v))}
+let notices=load("notices"),events=load("events"),forms=load("forms"),bookings=load("bookings"),responses=load("responses");
+let profile=JSON.parse(localStorage.getItem("tp_profile")||'{"name":"學生使用者","email":"student@example.edu","role":"學生"}');
+const el=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));el(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===id));let titles={home:"早安，歡迎回來！🌷",announcements:"最新公告 📢",events:"活動與預約 📅",forms:"表單中心 📝",search:"全站搜尋 🔎",ai:"AI 小助手 🤖",account:"我的帳號 👤",admin:"管理後台 ⚙️"};el("title").textContent=titles[id];renderAll()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
+function renderAnnouncements(){let q=(el("noticeFilter")?.value||"").toLowerCase(),c=el("noticeCat")?.value||"";let a=notices.filter(n=>(!q||(n.title+n.body).toLowerCase().includes(q))&&(!c||n.cat===c));el("noticeList").innerHTML=a.map(n=>`<div class="notice"><span class="tag ${n.cat==="重要"?"yellow":n.cat==="活動"?"green":n.cat==="提醒"?"blue":"green"}">${n.cat}</span><div style="flex:1"><b>${n.title}</b><div class="muted">${n.date}</div><p style="margin:7px 0">${n.body}</p></div><button class="btn secondary" onclick="readNotice(${n.id})">查看</button></div>`).join("")||'<div class="empty">沒有符合的公告。</div>'}
+function renderEvents(){el("eventList").innerHTML=events.map(e=>`<div class="event"><b>${e.title}</b><div class="muted">${e.date} ${e.time}｜${e.location}｜名額 ${e.joined}/${e.cap}</div><button class="btn" style="margin-top:8px" onclick="join(${e.id})">${e.joined>=e.cap?"額滿":"報名"}</button></div>`).join("")}
+function renderForms(){el("formList").innerHTML=forms.map(f=>`<div class="row"><b>${f.title}</b><div class="muted">截止：${f.deadline}</div><button class="btn" style="margin-top:8px" onclick="fillForm(${f.id})">填寫</button></div>`).join("")}
+function renderBookings(){el("bookingList").innerHTML=bookings.length?bookings.map(b=>`<div class="row"><b>${b.type}</b><div class="muted">${b.date} ${b.time}｜${b.status}</div></div>`).join(""):'<div class="empty">目前沒有預約。</div>'}
+function renderHome(){el("homeNotices").innerHTML=notices.slice(0,4).map(n=>`<div class="notice"><span class="tag ${n.cat==="重要"?"yellow":"green"}">${n.cat}</span><div><b>${n.title}</b><div class="muted">${n.date}</div></div></div>`).join("");el("homeEvents").innerHTML=events.slice(0,3).map(e=>`<div class="event"><b>${e.title}</b><div class="muted">${e.date} ${e.time}｜${e.location}</div></div>`).join("");el("homeRecords").innerHTML=(bookings.length?bookings.slice(-3).map(b=>`<div class="row"><b>${b.type}</b><div class="muted">${b.date} ${b.time}</div></div>`).join(""):'<div class="empty">登入後，你的報名與預約會顯示在這裡。</div>')}
+function renderAdmin(){el("statNotice").textContent=notices.length;el("statEvent").textContent=events.length;el("statForm").textContent=forms.length;el("statBook").textContent=bookings.length}
+function renderProfile(){el("sideName").textContent=profile.name;el("profileName").value=profile.name;el("profileEmail").value=profile.email;el("profileRole").value=profile.role}
+function renderAll(){renderAnnouncements();renderEvents();renderForms();renderBookings();renderHome();renderAdmin();renderProfile();el("notify").textContent=notices.length}
+function modal(html){el("modalContent").innerHTML=html;el("modal").classList.add("show")}function closeModal(){el("modal").classList.remove("show")}
+function openLogin(){modal(`<h2>👤 登入／切換身分</h2><p class="muted">這是可操作原型，正式版可接校務／Google OAuth。</p><div class="form-grid"><label>姓名<input id="mname" value="${profile.name}"></label><label>Email<input id="memail" value="${profile.email}"></label><label>身分<select id="mrole"><option>學生</option><option>老師</option><option>一般民眾</option><option>管理員</option></select></label><button class="btn" onclick="login()">登入</button></div>`);el("mrole").value=profile.role}
+function login(){profile={name:el("mname").value||"學生使用者",email:el("memail").value||"",role:el("mrole").value};localStorage.setItem("tp_profile",JSON.stringify(profile));closeModal();renderAll();alert("登入成功（目前為本機示範登入）。")}
+function openNotice(){modal(`<h2>📢 發布公告</h2><div class="form-grid"><label>標題<input id="ntitle"></label><label>分類<select id="ncat"><option>重要</option><option>活動</option><option>提醒</option><option>一般</option></select></label><label>內容<textarea id="nbody" rows="5"></textarea></label><button class="btn" onclick="addNotice()">發布</button></div>`)}
+function addNotice(){notices.unshift({id:Date.now(),title:el("ntitle").value,cat:el("ncat").value,date:new Date().toLocaleDateString("zh-TW"),body:el("nbody").value});save("notices",notices);closeModal();renderAll()}
+function readNotice(id){let n=notices.find(x=>x.id===id);modal(`<h2>${n.title}</h2><div class="muted">${n.date}｜${n.cat}</div><p style="line-height:1.8">${n.body}</p>`)}
+function openEvent(){modal(`<h2>📅 新增活動</h2><div class="form-grid"><label>活動名稱<input id="etitle"></label><label>日期<input id="edate" type="date"></label><label>時間<input id="etime" type="time"></label><label>地點<input id="eloc"></label><label>名額<input id="ecap" type="number" value="30"></label><button class="btn" onclick="addEvent()">建立活動</button></div>`)}
+function addEvent(){events.push({id:Date.now(),title:el("etitle").value,date:el("edate").value,time:el("etime").value,location:el("eloc").value,cap:+el("ecap").value,joined:0});save("events",events);closeModal();renderAll()}
+function join(id){let e=events.find(x=>x.id===id);if(e.joined>=e.cap){alert("此活動已額滿。");return}e.joined++;save("events",events);responses.push({type:"event",eventId:id,user:profile.name});save("responses",responses);alert("報名成功！");renderAll()}
+function book(){let date=el("bookDate").value,time=el("bookTime").value;if(!date||!time){alert("請選擇日期與時間。");return}bookings.push({id:Date.now(),type:el("bookType").value,date,time,status:"待確認",user:profile.name});save("bookings",bookings);alert("預約已送出！");renderAll()}
+function openForm(){modal(`<h2>📝 建立表單</h2><div class="form-grid"><label>表單名稱<input id="ftitle"></label><label>截止日期<input id="fdeadline" type="date"></label><button class="btn" onclick="addForm()">建立</button></div>`)}
+function addForm(){forms.push({id:Date.now(),title:el("ftitle").value,deadline:el("fdeadline").value});save("forms",forms);closeModal();renderAll()}
+function fillForm(id){let f=forms.find(x=>x.id===id);modal(`<h2>📝 ${f.title}</h2><div class="form-grid"><label>姓名<input value="${profile.name}" disabled></label><label>內容<textarea id="fanswer" rows="6" placeholder="請輸入內容……"></textarea></label><button class="btn" onclick="submitForm(${id})">送出</button></div>`)}
+function submitForm(id){responses.push({type:"form",formId:id,user:profile.name,answer:el("fanswer").value});save("responses",responses);closeModal();alert("表單送出成功！")}
+function doSearch(q){q=(q||"").trim().toLowerCase();show("search");if(!q){el("searchResults").textContent="請輸入關鍵字。";return}let a=notices.filter(n=>(n.title+n.body).toLowerCase().includes(q)).map(n=>`<div class="row"><b>📢 ${n.title}</b><div class="muted">${n.date}</div></div>`),b=events.filter(e=>e.title.toLowerCase().includes(q)).map(e=>`<div class="row"><b>📅 ${e.title}</b><div class="muted">${e.date}｜${e.location}</div></div>`);el("searchResults").innerHTML=(a.concat(b).join(""))||'<div class="empty">找不到相關資料。</div>'}
+function askAI(){let q=el("aiInput").value.trim();if(!q)return;let ans="我目前是 V2 原型的師培小助手。建議先查閱師培中心最新公告與正式規章；正式版可接入官方文件後回答得更準確。";if(q.includes("實習"))ans="教育實習通常涉及實習資格、學校媒合、行前準備與相關文件；正式版可依師培中心最新規定逐項列出。";if(q.includes("服務學習"))ans="服務學習建議先確認活動是否認列、時數規定與登錄方式，再完成服務與時數登錄。";if(q.includes("獎學金"))ans="獎學金申請請確認資格、申請期限及應備文件；正式版會直接從官方公告整理申請流程。";el("chat").innerHTML+=`<p><b>你：</b>${q}</p><p style="background:#eaf5f0;padding:10px;border-radius:10px"><b>🤖：</b>${ans}</p>`;el("aiInput").value=""}
+function saveProfile(){profile={name:el("profileName").value,email:el("profileEmail").value,role:el("profileRole").value};localStorage.setItem("tp_profile",JSON.stringify(profile));renderAll();alert("資料已儲存。")}
+renderAll();
+</script></body></html>
